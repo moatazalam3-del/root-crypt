@@ -620,75 +620,9 @@ const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+4+'px'};
 function updateAzWarn(){$$('[data-sec]').forEach(sc=>{const w=sc.querySelector('[data-azwarn]');if(!w)return;const bad=/(?![A-Za-z])\p{L}/u.test(sc.querySelector('[data-in]').value);w.hidden=!bad;w.textContent=bad?t(w.dataset.azwarn):''})}
 function sync(){$$('[data-k]').forEach(el=>{const k=el.dataset.k,v=k==='hill'?K.hill[el.dataset.i][el.dataset.j]:K[k];if(document.activeElement!==el&&el.value!==String(v))el.value=v});$$('[data-kv]').forEach(el=>el.textContent=K[el.dataset.kv]);$$('textarea[data-k]').forEach(grow);ksSync();updateCounters();updateAzWarn();document.querySelectorAll('[data-undo]').forEach(b=>{const d=b.dataset.undo;b.disabled=!(UNDO[d]&&UNDO[d].c===cur)})}
 function render(k){document.documentElement.lang=lang;document.title=(page==='cipher'?CI[cur].n[lang]+' · ROOT CRYPT':page==='tools'?B('Interactive Tools','الأدوات التفاعلية')+' · ROOT CRYPT':page==='steps'?B('Step by Step','خطوة بخطوة')+' · ROOT CRYPT':page==='settings'?t('settings')+' · ROOT CRYPT':'ROOT CRYPT — Explore. Encrypt. Understand.');applyPrefs();document.documentElement.dataset.theme=theme;$('#nav').innerHTML=nav();$('#themeBtn').textContent=theme==='dark'?t('light'):t('dark');const keep=k?[...$$('#view [data-in]')].map(x=>x.value):[],exv=k&&$('#view [data-exp]')?$('#view [data-exp]').value:'';$('#view').innerHTML=view();if(page!==LASTP){LASTP=page;const v0=$('#view');v0.style.animation='none';void v0.offsetWidth;v0.style.animation=''}$$('#view [data-in]').forEach((x,i)=>x.value=keep[i]||'');const ex2=$('#view [data-exp]');if(ex2)ex2.value=exv;sync();$$('[data-brand]').forEach(i=>{const sym=i.dataset.brand==='sym';i.src=sym?(theme==='light'?IMG.symLight:IMG.symRed):(theme==='light'?IMG.logoLight:IMG.logoDark)});$$('#view textarea').forEach(grow);}
-Object.assign(L.en,{undo:'Undo',reset:'Reset',reset_confirm:'Confirm reset',cnt_ch:'characters',cnt_w:'words',d_used:'{n} of 6 used',s_snd:'Sound effects',s_snd_h:'Subtle sounds for clicks, copying, results and game events. Off by default and never played on page load.',s_on:'On',s_off:'Off',ks_kwnone:'Enter a keyword to continue.',ks_kwbad:'Use English letters A–Z only.',ks_kwshort:'Short or repetitive keyword: easy to guess.',ks_kwok:'Valid keyword. Classical ciphers are not secure for sensitive data.',ks_cbad:'Shift must be a whole number from 0 to 25.',ks_c0:'No shift: the text would stay the same.',ks_csmall:'Very small shift: easy to guess by trying every shift.',ks_cok:'Valid shift. Caesar is for learning, not for sensitive data.',ks_rbad:'Use at least 2 rails.',ks_rlow:'Two rails is easy to reverse.',ks_rok:'Valid number of rails.',ks_hbad:'Enter whole numbers in all four cells.',ks_hdet:'No inverse mod 26, so decryption would fail.',ks_hid:'Identity matrix: the text would not change.',ks_hok:'Valid matrix: invertible mod 26.',ks_onone:'Generate or paste a Base64 key.',ks_obad:'The key must be valid Base64.',ks_oshort:'Short key: under 16 bytes.',ks_olen:'The key is shorter than the message.',ks_ook:'Key is long enough for this message.',ks_anone:'Enter a passphrase.',ks_ashort:'Too short: use at least 8 characters.',ks_afair:'Fair: try 12 or more characters with more variety.',ks_agood:'Good length and variety.',ks_rnone:'Generate or paste a public key.',ks_rbadkey:'This is not a valid RSA public key.',ks_rsmall:'Under 2048 bits: use 2048 bits or more.',ks_rweak:'Under 1024 bits: too small.',ks_rok2:'Valid public key of 2048 bits or more.',ks_rpnone:'Generate or paste a private key.',ks_rpbad:'This is not a valid RSA private key.',ks_rpok:'Valid private key.'});
-Object.assign(L.ar,{undo:'تراجع',reset:'إعادة ضبط',reset_confirm:'تأكيد الإعادة',cnt_ch:'حرف',cnt_w:'كلمة',d_used:'{n} من 6 مستخدمة',s_snd:'المؤثرات الصوتية',s_snd_h:'أصوات خفيفة للنقرات والنسخ والنتائج وأحداث اللعبة. مغلقة افتراضياً ولا تعمل عند فتح الصفحة.',s_on:'تشغيل',s_off:'إيقاف',ks_kwnone:'أدخل كلمة مفتاح للمتابعة.',ks_kwbad:'استخدم الأحرف الإنجليزية A–Z فقط.',ks_kwshort:'كلمة قصيرة أو متكررة: يسهل تخمينها.',ks_kwok:'كلمة صالحة. الشيفرات الكلاسيكية غير آمنة للبيانات الحساسة.',ks_cbad:'يجب أن تكون الإزاحة عدداً صحيحاً من 0 إلى 25.',ks_c0:'لا توجد إزاحة: سيبقى النص كما هو.',ks_csmall:'إزاحة صغيرة جداً: يسهل تخمينها بتجربة كل الإزاحات.',ks_cok:'إزاحة صالحة. قيصر للتعلم فقط وليس للبيانات الحساسة.',ks_rbad:'استخدم قضيبين على الأقل.',ks_rlow:'قضيبان فقط يسهل عكسهما.',ks_rok:'عدد قضبان صالح.',ks_hbad:'أدخل أعداداً صحيحة في الخلايا الأربع.',ks_hdet:'لا يوجد معكوس modulo 26، لذلك سيفشل فك التشفير.',ks_hid:'المصفوفة المحايدة: لن يتغير النص.',ks_hok:'مصفوفة صالحة: قابلة للعكس modulo 26.',ks_onone:'ولّد مفتاحاً بصيغة Base64 أو الصقه.',ks_obad:'يجب أن يكون المفتاح بصيغة Base64 صالحة.',ks_oshort:'مفتاح قصير: أقل من 16 بايت.',ks_olen:'المفتاح أقصر من الرسالة.',ks_ook:'المفتاح كافٍ لطول هذه الرسالة.',ks_anone:'أدخل عبارة مرور.',ks_ashort:'قصيرة جداً: استخدم 8 أحرف على الأقل.',ks_afair:'مقبولة: جرّب 12 حرفاً أو أكثر مع تنوع أكبر.',ks_agood:'طول جيد وتنوع جيد.',ks_rnone:'ولّد مفتاحاً عاماً أو الصقه.',ks_rbadkey:'هذا ليس مفتاحاً عاماً صالحاً.',ks_rsmall:'أقل من 2048 بت: استخدم 2048 بت أو أكثر.',ks_rweak:'أقل من 1024 بت: صغير جداً.',ks_rok2:'مفتاح عام صالح بحجم 2048 بت أو أكثر.',ks_rpnone:'ولّد مفتاحاً خاصاً أو الصقه.',ks_rpbad:'هذا ليس مفتاحاً خاصاً صالحاً.',ks_rpok:'مفتاح خاص صالح.'});
+Object.assign(L.en,{undo:'Undo',reset:'Reset',reset_confirm:'Confirm reset',cnt_ch:'characters',cnt_w:'words',d_used:'{n} of 6 used',s_on:'On',s_off:'Off',ks_kwnone:'Enter a keyword to continue.',ks_kwbad:'Use English letters A–Z only.',ks_kwshort:'Short or repetitive keyword: easy to guess.',ks_kwok:'Valid keyword. Classical ciphers are not secure for sensitive data.',ks_cbad:'Shift must be a whole number from 0 to 25.',ks_c0:'No shift: the text would stay the same.',ks_csmall:'Very small shift: easy to guess by trying every shift.',ks_cok:'Valid shift. Caesar is for learning, not for sensitive data.',ks_rbad:'Use at least 2 rails.',ks_rlow:'Two rails is easy to reverse.',ks_rok:'Valid number of rails.',ks_hbad:'Enter whole numbers in all four cells.',ks_hdet:'No inverse mod 26, so decryption would fail.',ks_hid:'Identity matrix: the text would not change.',ks_hok:'Valid matrix: invertible mod 26.',ks_onone:'Generate or paste a Base64 key.',ks_obad:'The key must be valid Base64.',ks_oshort:'Short key: under 16 bytes.',ks_olen:'The key is shorter than the message.',ks_ook:'Key is long enough for this message.',ks_anone:'Enter a passphrase.',ks_ashort:'Too short: use at least 8 characters.',ks_afair:'Fair: try 12 or more characters with more variety.',ks_agood:'Good length and variety.',ks_rnone:'Generate or paste a public key.',ks_rbadkey:'This is not a valid RSA public key.',ks_rsmall:'Under 2048 bits: use 2048 bits or more.',ks_rweak:'Under 1024 bits: too small.',ks_rok2:'Valid public key of 2048 bits or more.',ks_rpnone:'Generate or paste a private key.',ks_rpbad:'This is not a valid RSA private key.',ks_rpok:'Valid private key.'});
+Object.assign(L.ar,{undo:'تراجع',reset:'إعادة ضبط',reset_confirm:'تأكيد الإعادة',cnt_ch:'حرف',cnt_w:'كلمة',d_used:'{n} من 6 مستخدمة',s_on:'تشغيل',s_off:'إيقاف',ks_kwnone:'أدخل كلمة مفتاح للمتابعة.',ks_kwbad:'استخدم الأحرف الإنجليزية A–Z فقط.',ks_kwshort:'كلمة قصيرة أو متكررة: يسهل تخمينها.',ks_kwok:'كلمة صالحة. الشيفرات الكلاسيكية غير آمنة للبيانات الحساسة.',ks_cbad:'يجب أن تكون الإزاحة عدداً صحيحاً من 0 إلى 25.',ks_c0:'لا توجد إزاحة: سيبقى النص كما هو.',ks_csmall:'إزاحة صغيرة جداً: يسهل تخمينها بتجربة كل الإزاحات.',ks_cok:'إزاحة صالحة. قيصر للتعلم فقط وليس للبيانات الحساسة.',ks_rbad:'استخدم قضيبين على الأقل.',ks_rlow:'قضيبان فقط يسهل عكسهما.',ks_rok:'عدد قضبان صالح.',ks_hbad:'أدخل أعداداً صحيحة في الخلايا الأربع.',ks_hdet:'لا يوجد معكوس modulo 26، لذلك سيفشل فك التشفير.',ks_hid:'المصفوفة المحايدة: لن يتغير النص.',ks_hok:'مصفوفة صالحة: قابلة للعكس modulo 26.',ks_onone:'ولّد مفتاحاً بصيغة Base64 أو الصقه.',ks_obad:'يجب أن يكون المفتاح بصيغة Base64 صالحة.',ks_oshort:'مفتاح قصير: أقل من 16 بايت.',ks_olen:'المفتاح أقصر من الرسالة.',ks_ook:'المفتاح كافٍ لطول هذه الرسالة.',ks_anone:'أدخل عبارة مرور.',ks_ashort:'قصيرة جداً: استخدم 8 أحرف على الأقل.',ks_afair:'مقبولة: جرّب 12 حرفاً أو أكثر مع تنوع أكبر.',ks_agood:'طول جيد وتنوع جيد.',ks_rnone:'ولّد مفتاحاً عاماً أو الصقه.',ks_rbadkey:'هذا ليس مفتاحاً عاماً صالحاً.',ks_rsmall:'أقل من 2048 بت: استخدم 2048 بت أو أكثر.',ks_rweak:'أقل من 1024 بت: صغير جداً.',ks_rok2:'مفتاح عام صالح بحجم 2048 بت أو أكثر.',ks_rpnone:'ولّد مفتاحاً خاصاً أو الصقه.',ks_rpbad:'هذا ليس مفتاحاً خاصاً صالحاً.',ks_rpok:'مفتاح خاص صالح.'});
 
-/* ----- Sound effects: synthesized with Web Audio, no files. Only plays on user actions when enabled. ----- */
-/* ----- Sound effects: synthesized locally with Web Audio (no audio files). Off by default. One voice at a time. ----- */
-const SON=()=>P.snd==='on';
-let AC=null,SFX_VOICE=null,SFX_SEQ=0,SFX_LAST=0,SFX_LASTNAME='';
-const SFX_CACHE={};
-const SFX_STYLE={soft:{g:.85,c:.85,d:1.12},crisp:{g:1,c:1.25,d:.9}};
-/* Each voice is a short, soft building block: a sine or triangle tone with a fast attack and a smooth release, or a filtered noise burst. */
-function sfxTone(c,out,t,o){const osc=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
- osc.type=o.type||'sine';osc.frequency.setValueAtTime(o.f,t);if(o.f2)osc.frequency.exponentialRampToValueAtTime(o.f2,t+o.dur);
- lp.type='lowpass';lp.frequency.value=o.cut;lp.Q.value=.4;
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(o.peak,t+o.att);g.gain.exponentialRampToValueAtTime(.0001,t+o.dur);
- osc.connect(lp);lp.connect(g);g.connect(out);osc.start(t);osc.stop(t+o.dur+.05)}
-function sfxNoise(c,out,t,o){const n=Math.ceil(o.dur*c.sampleRate),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
- for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
- const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;
- f.type=o.ftype||'bandpass';f.Q.value=o.q||1;f.frequency.setValueAtTime(o.f,t);if(o.f2!==o.f)f.frequency.exponentialRampToValueAtTime(o.f2,t+o.dur);
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(o.peak,t+o.att);g.gain.exponentialRampToValueAtTime(.0001,t+o.dur);
- src.connect(f);f.connect(g);g.connect(out);src.start(t);src.stop(t+o.dur+.05)}
-/* Mechanical keyboard: each key = sharp switch click (noise snap) + bottom-out thock (low body) + faint spring ring. */
-function sfxKey(c,o,S,t,pitch,vol){
- const p=pitch||1,v=vol||1;
- sfxNoise(c,o,t,{f:3200*p,f2:1400*p,q:1.4,dur:.018,att:.0005,peak:.14*S.g*v});
- sfxNoise(c,o,t+.004,{f:900*p,f2:500*p,q:1,dur:.03,att:.001,peak:.08*S.g*v});
- sfxTone(c,o,t+.006,{f:210*p,f2:120*p,dur:.07,peak:.16*S.g*v,att:.001,cut:900*S.c});
- sfxTone(c,o,t+.01,{f:2400*p,f2:2100*p,dur:.05,peak:.015*S.g*v,att:.001,cut:5000*S.c});
-}
-const SFX_DEF={
- /* Button: Cherry MX tactile click + bottom-out. */
- click:{len:.18,build:(c,o,S)=>sfxKey(c,o,S,0,1,1)},
- /* Typing: lighter key, pitch varied per press via playback rate. */
- type:{len:.14,build:(c,o,S)=>sfxKey(c,o,S,0,1.15,.55)},
- /* Toggle: switch click down-up. */
- toggle:{len:.24,build:(c,o,S)=>{sfxKey(c,o,S,0,.9,.8);sfxKey(c,o,S,.09,1.25,.6)}},
- /* Navigation: soft single key tap. */
- page:{len:.16,build:(c,o,S)=>sfxKey(c,o,S,0,.8,.5)},
- /* Encrypt: rapid clatter burst + enter thunk. */
- enc:{len:.65,build:(c,o,S)=>{[0,.07,.13,.2,.26,.33].forEach((t,i)=>sfxKey(c,o,S,t,.95+((i*37)%5)*.07,.7));sfxKey(c,o,S,.44,.62,1.3)}},
- /* Decrypt: reverse clatter (slowing, pitch falling) + enter thunk. */
- dec:{len:.7,build:(c,o,S)=>{[0,.06,.13,.21,.3,.4].forEach((t,i)=>sfxKey(c,o,S,t,1.25-i*.09,.7));sfxKey(c,o,S,.52,.62,1.3)}},
- /* Copy: spacebar thunk, deep and wide. */
- copy:{len:.3,build:(c,o,S)=>{sfxNoise(c,o,0,{f:1600,f2:700,q:1,dur:.025,att:.001,peak:.1*S.g});sfxTone(c,o,.005,{f:150,f2:85,dur:.16,peak:.22*S.g,att:.002,cut:600*S.c});sfxTone(c,o,.02,{f:420,f2:300,dur:.09,peak:.05*S.g,att:.002,cut:1200*S.c})}},
- /* Error: stuck key, low double click. */
- err:{len:.34,build:(c,o,S)=>{sfxKey(c,o,S,0,.55,1);sfxKey(c,o,S,.13,.5,.9)}}
-};
-function sfxBuffer(name,style){const key=name+'|'+style;
- if(SFX_CACHE[key])return Promise.resolve(SFX_CACHE[key]);
- const def=SFX_DEF[name],S=SFX_STYLE[style]||SFX_STYLE.soft,sr=44100,len=Math.ceil((def.len+.05)*sr);
- const Off=window.OfflineAudioContext||window.webkitOfflineAudioContext;
- return new Promise((res,rej)=>{try{const off=new Off(1,len,sr),master=off.createGain();master.connect(off.destination);def.build(off,master,S);
-  off.oncomplete=e=>{SFX_CACHE[key]=e.renderedBuffer;res(e.renderedBuffer)};off.startRendering()}catch(e){rej(e)}})}
-/* Plays one sound. A new sound replaces the one still playing (fade out, no overlap). Identical repeats within 60 ms are dropped. */
-function sfxPlay(name,force){
- if(!force&&!SON())return;if((P.vol|0)<=0)return;
- const now=performance.now();if(!force&&name===SFX_LASTNAME&&now-SFX_LAST<(name==='type'?25:60))return;SFX_LAST=now;SFX_LASTNAME=name;
- try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
- const seq=++SFX_SEQ,style=P.sstyle==='crisp'?'crisp':'soft';
- sfxBuffer(name,style).then(buf=>{
-  if(seq!==SFX_SEQ)return;
-  const v=SFX_VOICE;if(v){try{const now2=AC.currentTime;v.g.gain.cancelScheduledValues(now2);v.g.gain.setValueAtTime(v.g.gain.value,now2);v.g.gain.linearRampToValueAtTime(0,now2+.02);v.src.stop(now2+.025)}catch(e){}}
-  const src=AC.createBufferSource(),g=AC.createGain();src.buffer=buf;if(name==='type')src.playbackRate.value=.92+Math.random()*.2;g.gain.value=(P.vol/100)*.9;
-  src.connect(g);g.connect(AC.destination);src.start();
-  const voice={src,g};SFX_VOICE=voice;src.onended=()=>{if(SFX_VOICE===voice)SFX_VOICE=null}
- }).catch(()=>{});
-}
-document.addEventListener('keydown',e=>{const t=e.target;if(!t||!/INPUT|TEXTAREA/.test(t.tagName))return;if(e.key.length!==1&&e.key!=='Backspace'&&e.key!=='Enter')return;if(e.ctrlKey||e.metaKey||e.altKey)return;sfxPlay('type')});
-const SFX={click:()=>sfxPlay('click'),toggle:()=>sfxPlay('toggle'),page:()=>sfxPlay('page'),enc:()=>sfxPlay('enc'),dec:()=>sfxPlay('dec'),copy:()=>sfxPlay('copy'),err:()=>sfxPlay('err'),done:dir=>sfxPlay(dir==='dec'?'dec':'enc'),preview:n=>sfxPlay(n,true)};
 
 /* ----- Undo / Reset (in memory only, one step per section, never saved) ----- */
 const UNDO={},ARMED={},ARMT={};
@@ -712,8 +646,8 @@ function resetSec(dir){const f=fieldsOf(dir),has=!!(f.inp.value||f.out.value||(f
  disarm(dir);const pre=capture(dir);f.inp.value='';f.out.value='';if(f.exp)f.exp.value='';secErr(dir,'');KNAMES(cur).forEach(n=>K[n]=JSON.parse(JSON.stringify(DEF[n])));['enc','dec'].forEach(sd=>KS_TOUCHED.delete(cur+':'+sd));UNDO[dir]={c:cur,pre,after:capture(dir)};sync();$$('textarea').forEach(grow);updateSection(dir)}
 function flashEl(el){if(!el||!el.classList)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 async function run(dir){ksTouch(cur,dir);const sc=secEl(dir),ta=sc.querySelector('[data-in]'),out=sc.querySelector('[data-out]');secErr(dir,'');
- try{if(!ta.value)fail('err_empty');const pre=capture(dir);out.value=await OPS[cur][dir](ta.value,sc);grow(out);UNDO[dir]={c:cur,pre,after:capture(dir)};(out.value===t('nomatch')?SFX.err():SFX.done(dir));flashEl(out)}
- catch(e){out.value='';secErr(dir,t(e.k?e.message:'err_generic'));SFX.err()}
+ try{if(!ta.value)fail('err_empty');const pre=capture(dir);out.value=await OPS[cur][dir](ta.value,sc);grow(out);UNDO[dir]={c:cur,pre,after:capture(dir)};flashEl(out)}
+ catch(e){out.value='';secErr(dir,t(e.k?e.message:'err_generic'))}
  grow(out);updateSection(dir)}
 
 /* ----- Live counters (characters and words) ----- */
@@ -745,13 +679,12 @@ async function ksRsa(side){const my=++rsaSeq,el=document.getElementById('sg-rsa-
 function ksSync(){if(cur==='rsa'){ksRsa('enc');ksRsa('dec');return}['enc','dec'].forEach(side=>{const el=document.getElementById('sg-'+cur+'-'+side);if(el)paintSg(el,ksTouched(cur,side)?ksState(cur,side):['',''])})}
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.k){const sc=el.closest('[data-sec]');if(sc)ksTouch(cur,sc.dataset.sec);if(el.dataset.k==='hill')K.hill[el.dataset.i][el.dataset.j]=el.value;else K[el.dataset.k]=el.value;sync()}if(el.tagName==='TEXTAREA')grow(el);updateCounters();updateAzWarn();if(el.id==='in-enc')ksSync()});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.set){if(el.dataset.set==='lang'){lang=el.value;ls('rc_lang',lang)}else{theme=el.value;ls('rc_theme',theme)}render(1)}else if(el.dataset.k==='sha')K.sha=el.value});
-document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let el;const bt=e.target.closest&&e.target.closest('button');const sx=e.target.closest&&e.target.closest('[data-go],[data-run],[data-gen],[data-cpy],[data-sprev]');if(sx){if(sx.dataset.go!==undefined)SFX.page()}else if(bt){const tg=e.target.closest('[data-pref],#themeBtn,#menuBtn');tg?SFX.toggle():SFX.click()}
-if(el=q('[data-showpass]')){const inp=document.getElementById(el.dataset.showpass);if(inp){const show=inp.type==='password';inp.type=show?'text':'password';el.textContent=show?t('hidePass'):t('showPass');el.setAttribute('aria-pressed',String(show))}return}
+document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let el;if(el=q('[data-showpass]')){const inp=document.getElementById(el.dataset.showpass);if(inp){const show=inp.type==='password';inp.type=show?'text':'password';el.textContent=show?t('hidePass'):t('showPass');el.setAttribute('aria-pressed',String(show))}return}
 if(el=q('[data-go]')){const id=el.dataset.go;pendingTool=null;if(CI[id]){page='cipher';cur=id}else page=id==='about'?'settings':id;$('#side').classList.remove('open');render();routePush();if(id==='about'){const a=document.getElementById('about-sec');if(a)a.scrollIntoView({block:'start'})}else window.scrollTo(0,0);return}
 if(el=q('[data-step]')){const id=el.dataset.step,d=+el.dataset.d;ksTouch(id,'enc');ksTouch(id,'dec');K[id]=id==='caesar'?Math.min(25,Math.max(0,K[id]+d)):Math.max(2,K[id]+d);sync();return}
 if(el=q('[data-run]')){run(el.dataset.run);return}
 if(el=q('[data-clr]')){clr(el.dataset.clr);return}
-if(el=q('[data-gen]')){const pre=capture('enc');ksTouch(cur,'enc');if(el.dataset.gen==='rsa')ksTouch(cur,'dec');el.disabled=true;if(el.dataset.gen==='rsa')await genRsa();else{const n=new TextEncoder().encode($('[data-sec=enc] [data-in]').value).length;K.otp=b64(crypto.getRandomValues(new Uint8Array(Math.max(16,n))))}sync();el.disabled=false;UNDO.enc={c:cur,pre,after:capture('enc')};updateSection('enc');SFX.enc();return}
+if(el=q('[data-gen]')){const pre=capture('enc');ksTouch(cur,'enc');if(el.dataset.gen==='rsa')ksTouch(cur,'dec');el.disabled=true;if(el.dataset.gen==='rsa')await genRsa();else{const n=new TextEncoder().encode($('[data-sec=enc] [data-in]').value).length;K.otp=b64(crypto.getRandomValues(new Uint8Array(Math.max(16,n))))}sync();el.disabled=false;UNDO.enc={c:cur,pre,after:capture('enc')};updateSection('enc');return}
 if(el=q('[data-fs]')){fsStep(+el.dataset.fs);return}
 if(el=q('[data-pref]')){P[el.dataset.pref]=el.dataset.val;savePrefs();render();return}
 if(el=q('[data-resetall]')){resetAll();return}
@@ -795,15 +728,15 @@ async function doCopy(btn){const src=document.getElementById(btn.dataset.cpy);if
  let ok=false;
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
  if(!ok)ok=legacyCopy(text);
- if(ok)SFX.copy();cpyFlash(btn,ok?'ok':'err')}
+ cpyFlash(btn,ok?'ok':'err')}
 /* ---------- Display & accessibility preferences (stored on this device only) ---------- */
 Object.assign(L.en,{s_font:'Font size',s_font_h:'Make text larger or smaller across the app.',s_smaller:'Decrease font size',s_larger:'Increase font size',s_reset:'Reset to default',s_spacing:'Line spacing',s_spacing_h:'Space between lines of explanations and descriptions.',s_compact:'Compact',s_normal:'Normal',s_relaxed:'Relaxed',s_dir:'Text direction',s_dir_h:'Automatic follows the interface language. Override it when mixing Arabic and English.',s_auto:'Automatic',s_rtl:'RTL',s_ltr:'LTR',s_acc:'Explanation sections',s_acc_h:'Whether explanation sections start open or closed.',s_exp:'Expanded',s_col:'Collapsed',s_lang_h:'Interface language.',s_theme_h:'Dark or light appearance.',s_resetall:'Reset all settings',s_resetall_h:'Restores language, theme, font size, spacing, direction and sections to their defaults.',s_resetall_btn:'Reset all settings',s_privacy:'Preferences are stored only on this device. Cipher operations, messages and keys are never saved.'});
 Object.assign(L.ar,{s_font:'حجم الخط',s_font_h:'تكبير النص أو تصغيره في كل التطبيق.',s_smaller:'تصغير الخط',s_larger:'تكبير الخط',s_reset:'إعادة إلى الافتراضي',s_spacing:'تباعد الأسطر',s_spacing_h:'المسافة بين أسطر الشروح والأوصاف.',s_compact:'مضغوط',s_normal:'عادي',s_relaxed:'واسع',s_dir:'اتجاه النص',s_dir_h:'التلقائي يتبع لغة الواجهة. غيّره عند الجمع بين العربية والإنجليزية.',s_auto:'تلقائي',s_rtl:'من اليمين',s_ltr:'من اليسار',s_acc:'أقسام الشرح',s_acc_h:'هل تبدأ أقسام الشرح مفتوحة أم مغلقة.',s_exp:'مفتوحة',s_col:'مغلقة',s_lang_h:'لغة الواجهة.',s_theme_h:'المظهر الداكن أو الفاتح.',s_resetall:'إعادة تعيين كل الإعدادات',s_resetall_h:'يعيد اللغة والمظهر وحجم الخط والتباعد والاتجاه وأقسام الشرح إلى قيمها الافتراضية.',s_resetall_btn:'إعادة تعيين كل الإعدادات',s_privacy:'تُحفظ التفضيلات على هذا الجهاز فقط. لا تُحفظ عمليات التشفير أو الرسائل أو المفاتيح أبداً.'});
 
-const PDEF={fs:100,ls:'normal',dir:'auto',acc:'expanded',snd:'off',vol:60,sstyle:'soft'};
+const PDEF={fs:100,ls:'normal',dir:'auto',acc:'expanded'};
 const FS_STEPS=[85,90,95,100,105,110,115,120,125,130];
 const LH={compact:1.35,normal:1.6,relaxed:1.9};
-function loadPrefs(){let o={};try{o=JSON.parse(ls('rc_prefs')||'{}')||{}}catch(e){}return{fs:FS_STEPS.includes(o.fs)?o.fs:100,ls:LH[o.ls]?o.ls:'normal',dir:['auto','rtl','ltr'].includes(o.dir)?o.dir:'auto',acc:['expanded','collapsed'].includes(o.acc)?o.acc:'expanded',snd:o.snd==='on'?'on':'off',vol:Number.isInteger(o.vol)&&o.vol>=0&&o.vol<=100?o.vol:60,sstyle:['soft','crisp'].includes(o.sstyle)?o.sstyle:'soft'}}
+function loadPrefs(){let o={};try{o=JSON.parse(ls('rc_prefs')||'{}')||{}}catch(e){}return{fs:FS_STEPS.includes(o.fs)?o.fs:100,ls:LH[o.ls]?o.ls:'normal',dir:['auto','rtl','ltr'].includes(o.dir)?o.dir:'auto',acc:['expanded','collapsed'].includes(o.acc)?o.acc:'expanded'}}
 let P=loadPrefs();
 const savePrefs=()=>ls('rc_prefs',JSON.stringify(P));
 function applyPrefs(){const r=document.documentElement;r.style.fontSize=(16*P.fs/100)+'px';if(document.body)document.body.style.fontSize=(15*P.fs/100)+'px';r.style.setProperty('--lh',LH[P.ls]);r.dir=P.dir==='auto'?(lang==='ar'?'rtl':'ltr'):P.dir}
@@ -812,7 +745,7 @@ function resetAll(){P=JSON.parse(JSON.stringify(PDEF));lang='en';theme='dark';ls
 function settingsPage(){
  const seg=(k,opts)=>`<div class=seg role=group>${opts.map(([v,l])=>`<button type=button class="${P[k]===v?'on':''}" data-pref="${k}" data-val="${v}" aria-pressed="${P[k]===v}">${l}</button>`).join('')}</div>`;
  const card=(ic,title,hint,body)=>`<section class=scard><div class=shead><span class=sic>${ic}</span><div><h3>${title}</h3><p class=help>${hint}</p></div></div>${body}</section>`;
- const I={lang:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',theme:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',font:'<svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6.5 13h5M15 19l2-5 2 5M16 17h2"/></svg>',space:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',dir:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h7M3 18h6"/><path d="M6 3L3 6l3 3M18 9l3 3-3 3"/></svg>',acc:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/><path d="M6 15l6-6 6 6" opacity=".4"/></svg>',snd:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',reset:'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'};
+ const I={lang:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',theme:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',font:'<svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6.5 13h5M15 19l2-5 2 5M16 17h2"/></svg>',space:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',dir:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h7M3 18h6"/><path d="M6 3L3 6l3 3M18 9l3 3-3 3"/></svg>',acc:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/><path d="M6 15l6-6 6 6" opacity=".4"/></svg>',reset:'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'};
  const fs=`<div class=fsrow><button type=button class="btn ghost" data-fs="-1" aria-label="${t('s_smaller')}" ${P.fs<=85?'disabled':''}>A−</button><output class=fsv>${P.fs}%</output><button type=button class="btn ghost" data-fs="1" aria-label="${t('s_larger')}" ${P.fs>=130?'disabled':''}>A+</button><button type=button class="btn ghost" data-fs="0">${t('s_reset')}</button></div>`;
  return `<h1>${t('settings')}</h1><div class=sgrid>
  ${card(I.lang,t('language'),t('s_lang_h'),`<select data-set=lang><option value=en ${lang==='en'?'selected':''}>English</option><option value=ar ${lang==='ar'?'selected':''}>العربية</option></select>`)}
@@ -821,7 +754,6 @@ function settingsPage(){
  ${card(I.space,t('s_spacing'),t('s_spacing_h'),seg('ls',[['compact',t('s_compact')],['normal',t('s_normal')],['relaxed',t('s_relaxed')]]))}
  ${card(I.dir,t('s_dir'),t('s_dir_h'),seg('dir',[['auto',t('s_auto')],['rtl',t('s_rtl')],['ltr',t('s_ltr')]]))}
  ${card(I.acc,t('s_acc'),t('s_acc_h'),seg('acc',[['expanded',t('s_exp')],['collapsed',t('s_col')]]))}
- ${card(I.snd,t('s_snd'),t('s_snd_h'),seg('snd',[['on',t('s_on')],['off',t('s_off')]])+`<label class=lbl>${t('s_vol')}</label><div class=row2><input type=range min=0 max=100 value="${P.vol}" data-svol aria-label="${t('s_vol')}"><output class=shv>${P.vol}%</output></div>`+`<label class=lbl>${t('s_style')}</label><div class=seg role=group>${[['soft',t('s_soft')],['crisp',t('s_crisp')]].map(([v,l])=>`<button type=button class="${P.sstyle===v?'on':''}" data-pref="sstyle" data-val="${v}" aria-pressed="${P.sstyle===v}">${l}</button>`).join('')}</div>`+`<label class=lbl>${t('s_prev')}</label><div class=row2>${['click','page','enc','dec','copy','err'].map(n=>`<button type=button class=ghostbtn data-sprev="${n}">${t('p_'+n)}</button>`).join('')}</div>`)}
  ${card(I.reset,t('s_resetall'),t('s_resetall_h'),`<button type=button class="btn ghost" data-resetall>${t('s_resetall_btn')}</button>`)}
  </div><p class=help style="margin-top:14px">${t('s_privacy')}</p><p class=help><a data-go="about">${t('about')}</a></p><section class="sec" id="about-sec" style="margin-top:18px"><h2>${t('about')}</h2><p><b>${t('aName')}:</b> ROOT CRYPT</p><p><b>${t('aDesc')}:</b> ${t('aDescText')}</p><p><b>${t('aPurpose')}:</b> ${t('aPurposeText')}</p></section>`}
 /* ---------- Navigation, dashboard banner, and one-time intro ---------- */
@@ -1146,11 +1078,6 @@ document.addEventListener('input',e=>{const el=e.target;if(el.id==='dsearch'){DQ
 Object.assign(L.en,{jf_key:'Key (passphrase)',ks_jnone:'Enter a passphrase to build the disks.',ks_jshort:'Short passphrase: easy to guess.',ks_jok:'Valid key. Jefferson disks are for learning, not for sensitive data.',dash_all:'All',dash_total:'Total',dash_showing:'Showing {n} of {m} ciphers'});
 Object.assign(L.ar,{jf_key:'المفتاح (عبارة مرور)',ks_jnone:'أدخل عبارة مرور لبناء الأقراص.',ks_jshort:'عبارة مرور قصيرة: يسهل تخمينها.',ks_jok:'مفتاح صالح. أقراص جيفرسون للتعلم وليست للبيانات الحساسة.',dash_all:'الكل',dash_total:'الإجمالي',dash_showing:'عرض {n} من {m} شيفرة'});
 
-/* ---- Sound settings: volume slider and per-sound previews (previews play even when effects are off, on explicit request) ---- */
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.svol!==undefined){P.vol=+el.value;savePrefs();const o=el.parentNode.querySelector('.shv');if(o)o.textContent=P.vol+'%'}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sprev]');if(b)SFX.preview(b.dataset.sprev)});
-Object.assign(L.en,{s_snd_h:'Soft audio feedback for clicks, page changes, encryption results, copying and errors. Off by default, and nothing plays on page load.',s_vol:'Volume',s_style:'Sound style',s_soft:'Soft',s_crisp:'Crisp',s_prev:'Preview',p_click:'Click',p_page:'Page',p_enc:'Encrypt',p_dec:'Decrypt',p_copy:'Copy',p_err:'Error'});
-Object.assign(L.ar,{s_snd_h:'تغذية صوتية هادئة للنقرات وتغيير الصفحات ونتائج التشفير والنسخ والأخطاء. مغلقة افتراضياً، ولا يُشغَّل أي صوت عند فتح الصفحة.',s_vol:'مستوى الصوت',s_style:'نمط الصوت',s_soft:'ناعم',s_crisp:'واضح',s_prev:'معاينة',p_click:'نقرة',p_page:'صفحة',p_enc:'تشفير',p_dec:'فك التشفير',p_copy:'نسخ',p_err:'خطأ'});
 /* ===== One source of truth for the algorithm order: the Dashboard order.
    Dashboard, Interactive Tools and Step-by-Step all read ALG_ORDER and ALG_TOOL. ===== */
 const ALG_ORDER=['caesar','railfence','playfair','vigenere','otp','hill','jefferson','aes','rsa','sha'];
@@ -1467,8 +1394,7 @@ async function stBuild(){
   STP.err=null;STP.busy=true;stStop();stPlay();
   try{const r=await stGen();STP.steps=r.steps;STP.res=r.result;STP.inDisp=r.inDisp;STP.i=0;
     if(STP.alg==='sha'){const h=await digest(STP.f.alg,STP.text);STP.verify=h===r.digest}
-    SFX.done(STP.mode);
-  }catch(e){STP.err=e&&e.k?e.message:'err_generic';STP.steps=null;STP.res=null;SFX.err()}
+  }catch(e){STP.err=e&&e.k?e.message:'err_generic';STP.steps=null;STP.res=null}
   STP.busy=false;stPlay();
 }
 function stLastEnd(i){let e=0;for(let k=0;k<=i;k++){const h=STP.steps[k].hl;if(h&&h[1]>e)e=h[1]}return e}
